@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mohd Altaf — Product Manager or APM</title>
+  <meta name="description" content="Mohd Altaf is a Product Manager focused on B2B and AI products, customer discovery, and practical product execution." />
+  <meta property="og:title" content="Mohd Altaf — Product Manager" />
+  <meta property="og:description" content="Product Manager focused on B2B and AI products." />
+  <meta property="og:type" content="website" />
+  <style>
+    :root {
+      --bg: #F6F6F7;
+      --ink: #0B0707;
+      --accent-red: #EB1A08;
+      --accent-orange: #FA561F;
+      --accent-dark: #A30904;
+      --muted: #6E6A6C;
+      --border: #E2DFE1;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body.modal-open { overflow: hidden; }
+
+    a { text-decoration: none; color: inherit; }
+
+    /* Navigation */
+    header {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 24px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent-red);
+    }
+
+    nav { display: flex; gap: 28px; font-size: 0.92rem; font-weight: 500; }
+    nav a:hover { color: var(--accent-red); }
+
+    .btn-pill {
+      background: var(--ink);
+      color: #FFF;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-pill:hover {
+      background: var(--accent-red);
+      transform: translateY(-1px);
+    }
+
+    /* Hero Card */
+    .hero-wrapper {
+      max-width: 1200px;
+      margin: 12px auto 64px;
+      padding: 0 32px;
+    }
+
+    .hero {
+      position: relative;
+      border-radius: 24px;
+      padding: 80px 56px;
+      min-height: 520px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: #FFF;
+      background: radial-gradient(circle at 35% 30%, var(--accent-orange) 0%, var(--accent-red) 55%, var(--accent-dark) 100%);
+      overflow: hidden;
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.9rem;
+      opacity: 0.92;
+    }
+
+    .status-badge {
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(8px);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 500;
+    }
+
+    .hero-bottom {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(220px, 0.8fr);
+      gap: 48px;
+      align-items: end;
+      margin-top: 140px;
+    }
+
+    .hero-copy {
+      display: grid;
+      gap: 20px;
+      align-content: end;
+    }
+
+    .profile-photo {
+      display: block;
+      width: 100%;
+      max-width: 280px;
+      height: 340px;
+      object-fit: cover;
+      object-position: center;
+      justify-self: end;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 20px;
+      box-shadow: 0 16px 36px rgba(11, 7, 7, 0.2);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.6rem, 5vw, 4.4rem);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+    }
+
+    .hero-sub {
+      font-size: 1.05rem;
+      line-height: 1.55;
+      color: rgba(255, 255, 255, 0.92);
+      max-width: 360px;
+      justify-self: end;
+    }
+
+    /* Sections */
+    section {
+      max-width: 1200px;
+      margin: 0 auto 88px;
+      padding: 0 32px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 36px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 16px;
+    }
+
+    .section-header h2 {
+      font-size: 2rem;
+      letter-spacing: -0.02em;
+    }
+
+    .section-tag {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* Featured Case Studies Grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
+    }
+
+    .project-card {
+      background: #FFF;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 36px rgba(11, 7, 7, 0.06);
+    }
+
+    .project-thumb {
+      height: 240px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: #FFF;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .thumb-1 { background: linear-gradient(135deg, #0B0707, #3A2626); }
+    .thumb-2 { background: linear-gradient(135deg, #EB1A08, #c2a49b); }
+    .thumb-3 { background: linear-gradient(135deg, #2C292A, #5E3938); }
+    .thumb-4 { background: linear-gradient(135deg, #1E1C1D, #0B0707); }
+
+    .project-pill {
+      align-self: flex-start;
+      background: rgba(255,255,255,0.15);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 500;
+    }
+
+    .project-title-lg {
+      font-size: 1.55rem;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .project-body {
+      padding: 24px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .project-body h3 { font-size: 1.15rem; margin-bottom: 4px; }
+    .project-body p { font-size: 0.9rem; color: var(--muted); }
+
+    /* Product Philosophy / Approach Strip */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .pillar-card {
+      background: #FFF;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px;
+    }
+
+    .pillar-num {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent-red);
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .pillar-card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+      letter-spacing: -0.01em;
+    }
+
+    .pillar-card p {
+      font-size: 0.92rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .capstone-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .capstone-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(220px, 0.8fr);
+      align-items: center;
+      gap: 28px;
+    }
+
+    .capstone-media {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+    }
+
+    .capstone-media figure {
+      margin: 0;
+    }
+
+    .capstone-media img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      object-position: center;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+    }
+
+    .capstone-media .myra-project-image {
+      aspect-ratio: 2.1 / 1;
+      object-fit: contain;
+      background: #F7F5EF;
+    }
+
+    .capstone-media figcaption {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    /* Case Study Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 7, 7, 0.65);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      z-index: 1000;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+
+    .modal-backdrop.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-dialog {
+      background: #FFF;
+      border-radius: 24px;
+      max-width: 740px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 28px 64px rgba(11, 7, 7, 0.24);
+      transform: translateY(16px) scale(0.98);
+      transition: transform 0.25s ease;
+    }
+
+    .modal-backdrop.active .modal-dialog {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-banner {
+      padding: 36px 40px;
+      color: #FFF;
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 24px;
+      right: 24px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.18);
+      color: #FFF;
+      font-size: 1.25rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease;
+    }
+
+    .modal-close:hover {
+      background: rgba(255, 255, 255, 0.32);
+    }
+
+    .modal-banner h2 {
+      font-size: 1.95rem;
+      letter-spacing: -0.02em;
+      margin-top: 16px;
+    }
+
+    .modal-content {
+      padding: 36px 40px;
+    }
+
+    .modal-meta {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      padding-bottom: 24px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .meta-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .meta-value {
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .modal-section {
+      margin-bottom: 24px;
+    }
+
+    .modal-section h4 {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .modal-section p {
+      font-size: 0.98rem;
+      line-height: 1.65;
+      color: #242122;
+    }
+
+    .modal-highlights {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+
+    .modal-highlights li {
+      position: relative;
+      padding-left: 20px;
+      font-size: 0.95rem;
+      color: #242122;
+    }
+
+    .modal-highlights li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 9px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-red);
+    }
+
+    .modal-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .modal-tag {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+
+    .modal-footer {
+      padding: 20px 40px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--border);
+    }
+
+    /* About & PM Competencies */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 48px;
+    }
+
+    .about-text { font-size: 1.22rem; line-height: 1.65; font-weight: 500; }
+
+    .skills-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-content: flex-start;
+    }
+
+    .skill-chip {
+      background: #FFF;
+      border: 1px solid var(--border);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+
+    /* Footer CTA */
+    .cta-box {
+      background: var(--ink);
+      color: #FFF;
+      border-radius: 24px;
+      padding: 64px 48px;
+      text-align: center;
+    }
+
+    .cta-box h2 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+
+    .cta-box p {
+      color: #B4AFB2;
+      margin-bottom: 32px;
+      font-size: 1.05rem;
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .social-link {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .social-link:hover {
+      border-color: #FFF;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .btn-accent {
+      background: var(--accent-red);
+      color: #FFF;
+      padding: 14px 28px;
+      border-radius: 999px;
+      font-weight: 600;
+      display: inline-block;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn-accent:hover {
+      background: var(--accent-orange);
+      transform: translateY(-1px);
+    }
+
+    @media (max-width: 768px) {
+      .hero { padding: 48px 28px; min-height: auto; }
+      .hero-bottom, .projects-grid, .about-grid, .modal-meta, .pillars-grid { grid-template-columns: 1fr; }
+      .capstone-layout { grid-template-columns: 1fr; }
+      .hero-sub { justify-self: start; }
+      .profile-photo { width: min(100%, 280px); height: 300px; justify-self: start; }
+      .modal-banner, .modal-content { padding: 24px; }
+      .modal-footer { padding: 16px 24px 24px; flex-direction: column; gap: 12px; align-items: stretch; text-align: center; }
+      nav { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="#" class="brand"><span class="brand-dot"></span> Mohd Altaf</a>
+    <nav>
+      <a href="#work">Case Studies</a>
+      <a href="#approach">Approach</a>
+      <a href="#about">Capabilities</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a href="#contact" class="btn-pill">Let’s Talk &rarr;</a>
+  </header>
+
+  <div class="hero-wrapper">
+    <div class="hero">
+      <div class="hero-top">
+        <span class="status-badge">Open to Product Manager Roles</span>
+        <span>Uttar Pradesh, India</span>
+      </div>
+      <div class="hero-bottom">
+        <div class="hero-copy">
+          <h1>Product Manager focused on B2B and AI products.</h1>
+          <p class="hero-sub">
+            I turn user problems into focused product priorities and practical solutions, connecting business needs with technical execution.
+          </p>
+        </div>
+        <img class="profile-photo" src="assets/profile.jpeg" alt="Mohd Altaf standing in front of a campus building" decoding="async" />
+      </div>
+    </div>
+  </div>
+
+  <section id="work">
+    <div class="section-header">
+      <h2>Selected Projects &amp; Case Studies</h2>
+      <span class="section-tag">01 / Discovery to Delivery</span>
+    </div>
+
+    <div class="projects-grid">
+      <article class="project-card">
+        <div class="project-thumb thumb-1" onclick="openModal('b2b-ordering')">
+          <span class="project-pill">0-to-1 B2B Commerce</span>
+          <div class="project-title-lg">B2B Distribution &amp; Order Fulfillment</div>
+        </div>
+        <div class="project-body">
+          <div>
+            <h3>M A Enterprises Digital Operations</h3>
+            <p>Digitized retailer ordering, stock allocation, and dispatch visibility.</p>
+          </div>
+          <button type="button" class="btn-pill" onclick="openModal('b2b-ordering')">View</button>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <div class="project-thumb thumb-2" onclick="openModal('ai-triage')">
+          <span class="project-pill">AI Workflow &amp; Automation</span>
+          <div class="project-title-lg">Automated Ops &amp; Lead Triage</div>
+        </div>
+        <div class="project-body">
+          <div>
+            <h3>AI-Assisted Internal Tooling</h3>
+            <p>Cut manual data entry and response latency via n8n &amp; LLM pipelines.</p>
+          </div>
+          <button type="button" class="btn-pill" onclick="openModal('ai-triage')">View</button>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <div class="project-thumb thumb-3" onclick="openModal('onboarding-funnel')">
+          <span class="project-pill">Growth &amp; Retention</span>
+          <div class="project-title-lg">Onboarding Funnel Optimization</div>
+        </div>
+        <div class="project-body">
+          <div>
+            <h3>Telemetry-Driven Activation</h3>
+            <p>Reduced signup drop-off using Mixpanel cohort &amp; funnel analysis.</p>
+          </div>
+          <button type="button" class="btn-pill" onclick="openModal('onboarding-funnel')">View</button>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <div class="project-thumb thumb-4" onclick="openModal('mvp-launch')">
+          <span class="project-pill">Full-Lifecycle MVP</span>
+          <div class="project-title-lg">0-to-1 Web Product Launch</div>
+        </div>
+        <div class="project-body">
+          <div>
+            <h3>PRD, Prototyping &amp; Go-To-Market</h3>
+            <p>Took a user-validated concept from wireframes to production release.</p>
+          </div>
+          <button type="button" class="btn-pill" onclick="openModal('mvp-launch')">View</button>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <div class="project-thumb thumb-2" onclick="openModal('essayforge')">
+          <span class="project-pill">AI Writing Product</span>
+          <div class="project-title-lg">EssayForge</div>
+        </div>
+        <div class="project-body">
+          <div>
+            <h3>AI Essay Writer</h3>
+            <p>Creates structured, editable essays from a topic, length, theme, and tone.</p>
+          </div>
+          <button type="button" class="btn-pill" onclick="openModal('essayforge')">View</button>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <div class="project-thumb thumb-3" onclick="openModal('ghumo')">
+          <span class="project-pill">AI Travel Product</span>
+          <div class="project-title-lg">Ghumo</div>
+        </div>
+        <div class="project-body">
+          <div>
+            <h3>AI Trip Planner for India</h3>
+            <p>Builds day-by-day itineraries with estimated budgets and destination suggestions.</p>
+          </div>
+          <button type="button" class="btn-pill" onclick="openModal('ghumo')">View</button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="approach">
+    <div class="section-header">
+      <h2>Product Philosophy</h2>
+      <span class="section-tag">02 / How I Work</span>
+    </div>
+    <div class="pillars-grid">
+      <div class="pillar-card">
+        <span class="pillar-num">01 / PROBLEM FIRST</span>
+        <h3>Field-Grounded Discovery</h3>
+        <p>Having run ground-level B2B distribution, I validate user pain points in real workflows before writing a single requirement.</p>
+      </div>
+      <div class="pillar-card">
+        <span class="pillar-num">02 / TECHNICAL FLUENCY</span>
+        <h3>High-Velocity Execution</h3>
+        <p>Hands-on experience with APIs, Supabase, and AI workflows lets me scope trade-offs accurately and collaborate seamlessly with engineering.</p>
+      </div>
+      <div class="pillar-card">
+        <span class="pillar-num">03 / OUTCOME DRIVEN</span>
+        <h3>Measure What Matters</h3>
+        <p>Every feature ships with clear North Star metrics, Mixpanel event instrumentation, and fast feedback loops for continuous iteration.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Case Study Modal -->
+  <div class="modal-backdrop" id="caseStudyModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <div class="modal-banner" id="modalBanner">
+        <button type="button" class="modal-close" onclick="closeModal()" aria-label="Close modal">&times;</button>
+        <span class="project-pill" id="modalCategory">Category</span>
+        <h2 id="modalTitle">Case Study Title</h2>
+      </div>
+      <div class="modal-content">
+        <div class="modal-meta">
+          <div>
+            <div class="meta-label">Role</div>
+            <div class="meta-value" id="modalRole">Product Manager</div>
+          </div>
+          <div>
+            <div class="meta-label">Focus</div>
+            <div class="meta-value" id="modalTimeline">Discovery &amp; Execution</div>
+          </div>
+          <div>
+            <div class="meta-label" id="modalOutcomeLabel">Key Metric</div>
+            <div class="meta-value" id="modalOutcome">Impact</div>
+          </div>
+        </div>
+
+        <div class="modal-section">
+          <h4 id="modalProblemHeading">Problem Statement</h4>
+          <p id="modalProblem"></p>
+        </div>
+
+        <div class="modal-section">
+          <h4 id="modalHighlightsHeading">Product Strategy &amp; Execution</h4>
+          <ul class="modal-highlights" id="modalHighlights"></ul>
+        </div>
+
+        <div class="modal-section" id="modalResultSection">
+          <h4 id="modalResultHeading">Measured Outcome</h4>
+          <p id="modalResult"></p>
+        </div>
+
+        <div class="modal-section" style="margin-bottom: 0;">
+          <h4>PM Artifacts &amp; Tools</h4>
+          <div class="modal-tags" id="modalTags"></div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-pill" style="background: var(--bg); color: var(--ink); border: 1px solid var(--border);" onclick="closeModal()">Close</button>
+        <a id="modalDemo" class="btn-pill" href="#" target="_blank" rel="noopener noreferrer" style="display: none;">Open Live Project &rarr;</a>
+        <a href="#contact" class="btn-pill" onclick="closeModal()">Discuss This Case Study &rarr;</a>
+      </div>
+    </div>
+  </div>
+
+  <section id="about">
+    <div class="section-header">
+      <h2>About &amp; PM Capabilities</h2>
+      <span class="section-tag">03 / Toolkit</span>
+    </div>
+    <div class="about-grid">
+      <p class="about-text">
+        Product Manager with hands-on experience in B2B operations, customer discovery, and AI-enabled workflows. I bring clear prioritization and technical fluency to move product ideas from problem definition toward delivery.
+      </p>
+      <div class="skills-list" id="skills">
+        <span class="skill-chip">Product Strategy &amp; Roadmapping</span>
+        <span class="skill-chip">PRD &amp; User Stories</span>
+        <span class="skill-chip">User Research &amp; Discovery</span>
+        <span class="skill-chip">RICE / MoSCoW Prioritization</span>
+        <span class="skill-chip">Funnel &amp; Cohort Analytics</span>
+        <span class="skill-chip">0-to-1 MVP Execution</span>
+        <span class="skill-chip">A/B Testing &amp; Experimentation</span>
+        <span class="skill-chip">AI Product Workflows</span>
+        <span class="skill-chip">Stakeholder Alignment</span>
+        <span class="skill-chip">Mixpanel &amp; SQL</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="section-header">
+      <h2>Education &amp; Capstone</h2>
+      <span class="section-tag">04 / Learning in Practice</span>
+    </div>
+    <article class="pillar-card">
+      <div class="capstone-layout">
+        <div>
+          <span class="pillar-num">MASAI SCHOOL / CERTIFICATION CAPSTONE</span>
+          <h3>MakeMyTrip AI Assistant Product Teardown</h3>
+          <p>Product teardown and feature analysis completed as a capstone project during my certification program at Masai School.</p>
+          <div class="capstone-links">
+            <a class="btn-pill" href="https://ai.studio/apps/c86c722b-96c4-41ca-b402-de0af3c52881" target="_blank" rel="noopener noreferrer">View Capstone &rarr;</a>
+            <a class="btn-pill" href="https://myra-assistant-suite.ai.studio/" target="_blank" rel="noopener noreferrer">Myra Assistant Suite &rarr;</a>
+          </div>
+        </div>
+        <div class="capstone-media">
+          <figure>
+            <img src="assets/profile.jpeg" alt="Mohd Altaf standing on a campus" loading="lazy" decoding="async" />
+            <figcaption>Mohd Altaf</figcaption>
+          </figure>
+          <figure>
+            <img class="myra-project-image" src="assets/myra-assistant.webp" alt="Myra Assistant Suite travel and hotel discovery home screen" loading="lazy" decoding="async" />
+            <figcaption>Myra Assistant Suite</figcaption>
+          </figure>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section id="contact">
+    <div class="cta-box">
+      <h2>Looking for a product builder?</h2>
+      <p>Open to Product Manager opportunities, product consulting, and 0-to-1 builds.</p>
+      <a href="mailto:altafmohd9211@gmail.com" class="btn-accent">Email Me &rarr;</a>
+      <div class="social-links">
+        <a class="social-link" href="https://www.linkedin.com/in/mohdaltaf0921/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const caseStudies = {
+      'b2b-ordering': {
+        category: '0-to-1 B2B Commerce',
+        title: 'B2B Distribution & Order Fulfillment',
+        bannerClass: 'thumb-1',
+        role: 'Founder & Product Lead',
+        timeline: '2025 – 2026',
+        outcome: 'Faster Order Turnaround',
+        problem: 'Regional retailers and wholesale buyers relied on fragmented phone calls and manual ledgers for restocking, leading to stockouts, billing delays, and low visibility into route dispatch.',
+        highlights: [
+          'Conducted direct field interviews with retail store owners and commercial beverage partners to map ordering friction points.',
+          'Prioritized an MVP workflow covering SKU catalog visibility, GST-compliant invoicing, and daily dispatch tracking.',
+          'Standardized supplier procurement and inventory replenishment thresholds across high-velocity beverage SKUs.'
+        ],
+        result: 'Eliminated manual order reconciliation errors, shortened order-to-dispatch turnaround across Pratapgarh routes, and established repeatable onboarding for commercial partners.',
+        tags: ['Customer Discovery', '0-to-1 Execution', 'B2B Operations', 'Process Design', 'Go-To-Market']
+      },
+      'ai-triage': {
+        category: 'AI Workflow & Automation',
+        title: 'Automated Ops & Lead Triage',
+        bannerClass: 'thumb-2',
+        role: 'Product Manager & Builder',
+        timeline: '2026',
+        outcome: 'Zero Manual Data Entry',
+        problem: 'Incoming inquiries, supplier records, and operational updates required repetitive manual sorting across multiple tools, slowing down response times and creating data silos.',
+        highlights: [
+          'Scoped user stories and defined trigger-action requirements for automated webhook ingestion and LLM classification.',
+          'Built and shipped an automated n8n + Supabase pipeline with structured validation and fallback error handling.',
+          'Defined success guardrails around classification accuracy, latency, and human-in-the-loop review for edge cases.'
+        ],
+        result: 'Replaced manual triage with real-time automated routing into a centralized database, freeing up operational hours for high-priority partner follow-ups.',
+        tags: ['AI Product Scoping', 'PRDs', 'n8n & Supabase', 'Workflow Automation', 'Success Metrics']
+      },
+      'onboarding-funnel': {
+        category: 'Growth & Retention',
+        title: 'Onboarding Funnel Optimization',
+        bannerClass: 'thumb-3',
+        role: 'Product Manager',
+        timeline: '2026',
+        outcome: 'Reduced Activation Drop-Off',
+        problem: 'New users signed up for the web application but failed to reach their core activation milestone during their first session due to multi-step setup friction.',
+        highlights: [
+          'Designed a standardized Mixpanel event taxonomy to instrument every step from landing page signup to core feature usage.',
+          'Analyzed funnel drop-offs and user cohorts to pinpoint the highest-friction onboarding step.',
+          'Prioritized progressive disclosure and simplified initial defaults to accelerate time-to-value.'
+        ],
+        result: 'Created clear visibility into activation bottlenecks and established an experimentation backlog focused on Day-1 activation and Week-1 retention.',
+        tags: ['Mixpanel Analytics', 'Funnel Analysis', 'A/B Experimentation', 'Retention', 'KPI Definition']
+      },
+      'mvp-launch': {
+        category: 'Full-Lifecycle MVP',
+        title: '0-to-1 Web Product Launch',
+        bannerClass: 'thumb-4',
+        role: 'Product Manager & Engineer',
+        timeline: 'End-to-End Lifecycle',
+        outcome: 'Shipped Production MVP',
+        problem: 'Needed to validate user demand for a web-based workflow tool quickly without over-engineering features before gathering real user feedback.',
+        highlights: [
+          'Authored a concise PRD defining target personas, core jobs-to-be-done, and strict MVP scope boundaries.',
+          'Rapidly prototyped interactive UI flows to test usability before committing to full-stack build.',
+          'Led end-to-end delivery across frontend, authentication, and Vercel deployment with continuous user feedback loops.'
+        ],
+        result: 'Delivered a functional production MVP on schedule, enabling rapid iteration based on live user behavior rather than assumptions.',
+        tags: ['PRD Writing', 'Rapid Prototyping', 'MVP Scoping', 'Agile Delivery', 'User Feedback']
+      },
+      'essayforge': {
+        category: 'AI Writing Product',
+        title: 'EssayForge — AI Essay Writer',
+        bannerClass: 'thumb-2',
+        role: 'Independent builder (AI-assisted)',
+        timeline: 'AI writing product',
+        outcomeLabel: 'Status',
+        outcome: 'Live project',
+        problemLabel: 'Product overview',
+        problem: 'EssayForge helps UPSC aspirants and students create structured, editable essays by choosing a topic, length, theme, and tone.',
+        highlightsLabel: 'What it does',
+        highlights: [
+          'Creates structured essay drafts from a user-provided topic.',
+          'Lets users choose essay length, theme, and tone.',
+          'Provides an editable draft for review and refinement.'
+        ],
+        resultLabel: 'Status',
+        result: '',
+        url: 'https://essay-architect-91.lovable.app',
+        tags: ['AI Product', 'Writing Tools', 'UPSC & Student Use Cases']
+      },
+      'ghumo': {
+        category: 'AI Travel Product',
+        title: 'Ghumo — AI Trip Planner for India',
+        bannerClass: 'thumb-3',
+        role: 'Independent builder (AI-assisted)',
+        timeline: 'AI travel product',
+        outcomeLabel: 'Status',
+        outcome: 'Live project',
+        problemLabel: 'Product overview',
+        problem: 'Ghumo helps travelers plan trips in India with day-by-day itineraries, estimated budgets, and destination suggestions.',
+        highlightsLabel: 'What it does',
+        highlights: [
+          'Creates day-by-day travel itineraries for destinations in India.',
+          'Shows estimated trip budgets.',
+          'Offers destination suggestions and travel highlights.'
+        ],
+        resultLabel: 'Status',
+        result: '',
+        url: 'https://tripwise-ai-explorer.lovable.app',
+        tags: ['AI Product', 'Travel Planning', 'India']
+      }
+    };
+
+    const modal = document.getElementById('caseStudyModal');
+    const modalBanner = document.getElementById('modalBanner');
+
+    function openModal(id) {
+      const data = caseStudies[id];
+      if (!data) return;
+
+      modalBanner.className = 'modal-banner ' + data.bannerClass;
+      document.getElementById('modalCategory').textContent = data.category;
+      document.getElementById('modalTitle').textContent = data.title;
+      document.getElementById('modalRole').textContent = data.role;
+      document.getElementById('modalTimeline').textContent = data.timeline;
+      document.getElementById('modalOutcomeLabel').textContent = data.outcomeLabel || 'Key Metric';
+      document.getElementById('modalOutcome').textContent = data.outcome;
+      document.getElementById('modalProblemHeading').textContent = data.problemLabel || 'Problem Statement';
+      document.getElementById('modalProblem').textContent = data.problem;
+      document.getElementById('modalHighlightsHeading').textContent = data.highlightsLabel || 'Product Strategy & Execution';
+      document.getElementById('modalResult').textContent = data.result;
+      document.getElementById('modalResultHeading').textContent = data.resultLabel || 'Measured Outcome';
+      document.getElementById('modalResultSection').style.display = data.result ? '' : 'none';
+
+      const demoLink = document.getElementById('modalDemo');
+      demoLink.href = data.url || '#';
+      demoLink.style.display = data.url ? 'inline-flex' : 'none';
+
+      const highlightsEl = document.getElementById('modalHighlights');
+      highlightsEl.innerHTML = data.highlights.map(item => `<li>${item}</li>`).join('');
+
+      const tagsEl = document.getElementById('modalTags');
+      tagsEl.innerHTML = data.tags.map(tag => `<span class="modal-tag">${tag}</span>`).join('');
+
+      modal.classList.add('active');
+      document.body.classList.add('modal-open');
+    }
+
+    function closeModal() {
+      modal.classList.remove('active');
+      document.body.classList.remove('modal-open');
+    }
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modal.classList.contains('active')) closeModal();
+    });
+  </script>
+
+</body>
+</html>
